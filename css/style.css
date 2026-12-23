@@ -269,3 +269,6 @@ table{font-size:13.5px}th,td{padding-right:8px}.seg button{padding:0 14px}}
 .js .skills.in dl>div:nth-child(2){transition-delay:.12s}.js .skills.in dl>div:nth-child(3){transition-delay:.24s}
 }
 @media print{.open>*{opacity:1!important;translate:none!important;scale:none!important}}
+
+/* wing joint: colour scale under the Ansys pictures */
+.scale{display:flex;align-items:center;gap:10px;margin:6px 0 18px;color:var(--dim);font-size:13px}.scale i{flex:0 1 220px;height:8px;border-radius:9px;background:linear-gradient(90deg,#0000ff,#00a8ff 20%,#00ffa0 38%,#30ff00 52%,#ffff00 70%,#ff9d00 85%,#ff0000)}

@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=4">
 <script>document.documentElement.classList.add('js')</script>
 <script>window.goatcounter={no_onload:true}</script>
 <script id="stats" data-goatcounter="https://ethandiaz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -122,9 +122,9 @@
   <a class="back" href="#work"><span class="arr">←</span> Back to work</a>
   <h1>Manta Mapper, a flying wing for mapping rangeland</h1>
   <p class="lead">A 2.0 m blended-wing-body UAV that maps 100 hectares per flight and watches controlled burns from a safe distance. I am designing and building it from scratch.</p>
-  <dl class="facts"><div><dt>Tools</dt><dd>Python, AeroSandbox, VSPAERO, OpenFOAM, CadQuery, SolidWorks</dd></div><div><dt>Status</dt><dd>Ongoing</dd></div></dl>
+  <dl class="facts"><div><dt>Tools</dt><dd>Python, AeroSandbox, VSPAERO, OpenFOAM, Ansys, CadQuery, SolidWorks</dd></div><div><dt>Status</dt><dd>Ongoing</dd></div></dl>
   <div class="shot lead-img"><img src="assets/manta-v6-front.webp" alt="CAD render of the finished Manta Mapper design from the front, a white flying wing with a black nose"></div>
-  <div class="nums rv"><div><b>2.0 m</b><span>wingspan, tailless with drooped tip fins</span></div><div><b>100 ha</b><span>per flight at 3 cm per pixel, under 400 ft</span></div><div><b>2.06 kg</b><span>flying weight of the printed test build</span></div><div><b>37 min</b><span>mapping flight, about 1,170 photos</span></div></div>
+  <div class="nums rv"><div><b>2.0 m</b><span>wingspan, tailless with drooped tip fins</span></div><div><b>100 ha</b><span>per flight at 3 cm per pixel, under 400 ft</span></div><div><b>2.10 kg</b><span>flying weight of the printed test build</span></div><div><b>37 min</b><span>mapping flight, about 1,170 photos</span></div></div>
   <p class="lead rv" style="font-size:15px;margin-top:22px">The aircraft has not flown yet, so every performance number here is a prediction.</p>
 
   <section class="part first rv"><h2>The problem</h2><div class="body">
@@ -170,6 +170,24 @@
     <figure><div class="shot"><img src="assets/manta-top.webp" alt="Top view of the Manta Mapper in SolidWorks" loading="lazy"></div><figcaption>Top view in SolidWorks.</figcaption></figure>
   </div></section>
 
+  <section class="part rv"><h2>A weak joint, caught before printing</h2><div class="body">
+    <p>Lift bends both wings upward, and the pod has to carry that bending from one side to the other. But I had cut a large hatch into the roof for the battery and electronics, so nothing carried the load across the top.</p>
+    <p>I modeled half of the joint in Ansys at 1.5 times the worst gust. Stress in the printed pod reached <strong>29.8 MPa, above the 23 MPa</strong> I estimate the plastic can take. None of the full-size pod had been printed yet.</p>
+    <div class="demo door" data-s="a">
+      <div class="seg" role="group" aria-label="Wing joint version"><button data-set="a">Bare pod</button><button data-set="b">Reinforced</button></div>
+      <div class="stack"><img class="a" src="assets/manta-joint-before.webp" alt="Ansys result for the bare pod: the roof buckles upward and the spar swings up, green to red" loading="lazy"><img class="b" src="assets/manta-joint-after.webp" alt="Ansys result for the reinforced pod: almost all dark blue, with little movement" loading="lazy"></div>
+      <div class="scale"><span>0</span><i></i><span>80 mm</span></div>
+      <div class="read"><div><b data-a="77.7 mm" data-b="15.4 mm">77.7 mm</b><span>movement at the end of the spar</span></div></div>
+    </div>
+    <p class="note">Same load and color scale. The bare pod was my first, simplest model. With its hatch frame and floor strip, the original design moved 36.4 mm.</p>
+    <p>The main fix was one <strong>212 mm carbon tube</strong> across the open roof, working with a longer carbon strip in the floor. The tube takes about 250 N of squeeze and the strip about 230 N of pull. Each new run showed the next weak spot, and I fixed those too.</p>
+    <figure><div class="shot"><img src="assets/manta-joint-parts.webp" alt="The wing joint with the pod hidden: hatch frame, roof tube, rib, spar and curved floor strip" loading="lazy"></div><figcaption>Half of the joint with the pod hidden: the roof tube above the spar, and the curved floor strip below it.</figcaption></figure>
+    <div class="tbl"><table><thead><tr><th>What changed</th><th>Tip, mm</th><th>Pod, MPa</th><th>Rib, MPa</th></tr></thead><tbody>
+      <tr><td>Original design</td><td>36.4</td><td>29.8</td><td>29.4</td></tr><tr><td>Roof tube added</td><td>24.0</td><td>31.4</td><td>28.4</td></tr><tr><td>Longer floor strip, thicker floor</td><td>19.1</td><td>19.5</td><td>32.2</td></tr><tr><td>Collar around the spar hole</td><td>15.4</td><td>11.4</td><td>16.2</td></tr><tr><td>Final design</td><td>15.0</td><td>12.9</td><td>17.0</td></tr></tbody></table></div>
+    <p class="note">Movement at the spar tip, and peak stress in the pod and rib. The final run used a finer mesh, which is why it reads slightly higher.</p>
+    <p>The final joint moves 59% less and its peak pod stress is 57% lower, for <strong>45 g of extra weight</strong>. The strength of the printed plastic is still an estimate, so the finished aircraft gets a gentle proof load before it flies.</p>
+  </div></section>
+
   <section class="part rv"><h2>The electronics</h2><div class="body">
     <p>The test aircraft flies itself and carries one job's worth of payload: a camera and a small computer to run it.</p>
     <div class="demo board"><div class="map"><img src="assets/manta-v6-board.webp" alt="Top view through the pod with nine electronic parts numbered" loading="lazy"><i style="left:33.6%;top:29.6%">1</i><i style="left:59.3%;top:30.2%">2</i><i style="left:72.0%;top:30.8%">3</i><i style="left:50.0%;top:38.8%">4</i><i style="left:51.9%;top:55.1%">5</i><i style="left:27.1%;top:82.6%">6</i><i style="left:37.0%;top:79.2%">7</i><i style="left:46.2%;top:82.6%">8</i><i style="left:71.7%;top:84.3%">9</i></div><ol><li><b>Raspberry Pi 4</b><span>Saves the photos and logs when each one was taken.</span></li><li><b>Camera</b><span>12 megapixels, looking straight down through the floor.</span></li><li><b>Remote ID</b><span>Broadcasts the aircraft's position, as the FAA requires. It has its own battery.</span></li><li><b>GPS and compass</b><span>Tells the autopilot where it is.</span></li><li><b>Battery</b><span>Four cells in series, two in parallel, 9,000 mAh.</span></li><li><b>Flight controller</b><span>Runs the ArduPilot autopilot, steers the aircraft and triggers the camera.</span></li><li><b>Airspeed sensor</b><span>Reads the probe in the nose, so the aircraft stays above its stall speed.</span></li><li><b>Telemetry radio</b><span>Sends live flight data to a laptop on the ground.</span></li><li><b>Speed controller</b><span>Rated for 80 A, and drives the motor.</span></li></ol></div>
@@ -181,14 +199,14 @@
     <p>The first aircraft to fly is a cheaper twin of the final one: same shape, balance and spar, with a printed pod and foam wings. If the first launch goes badly, it breaks foam and plastic. The CAD is generated from Python, so a layout change updates the parts, masses and clearance checks together.</p>
     <p>Before printing, I went through the pod part by part and fixed six problems, including a wing-root wall that repeated tip strikes would have loaded to 156% of its limit. A boss around each spar sleeve brought it down to 28%.</p>
     <div class="tbl"><table><thead><tr><th>Flight-readiness check</th><th>Result</th><th>Limit</th></tr></thead><tbody>
-      <tr><td>Stall speed</td><td>8.77 m/s</td><td>9 m/s or less</td></tr><tr><td>Static margin</td><td>7.6 to 9.5%</td><td>5 to 15%</td></tr><tr><td>Thrust-to-weight</td><td>1.04</td><td>0.6 or more</td></tr><tr><td>Climb rate</td><td>8.4 m/s</td><td>2.5 m/s or more</td></tr><tr><td>Flying weight</td><td>2,057 g</td><td>2,252 g or less</td></tr></tbody></table></div>
+      <tr><td>Stall speed</td><td>8.87 m/s</td><td>9 m/s or less</td></tr><tr><td>Static margin</td><td>8.4 to 9.3%</td><td>5 to 15%</td></tr><tr><td>Thrust-to-weight</td><td>1.01</td><td>0.6 or more</td></tr><tr><td>Climb rate</td><td>8.2 m/s</td><td>2.5 m/s or more</td></tr><tr><td>Flying weight</td><td>2,102 g</td><td>2,252 g or less</td></tr></tbody></table></div>
     <figure><div class="shot fill"><img src="assets/manta-print.webp" alt="Grey 3D-printed pod parts on a printer bed" loading="lazy"></div><figcaption>First 1:3 scale pod parts, supports still attached.</figcaption></figure>
   </div></section>
 
   <section class="part rv"><h2>The test flights</h2><div class="body">
     <p>The first aircraft carries only the mapping camera. Its job is to prove the design one step at a time.</p>
     <ol class="steps">
-      <li><b>Bench tests</b><span>Run the camera at 1.5 photos a second for 40 minutes. Check the radio, the return-home settings and Remote ID.</span></li>
+      <li><b>Bench tests</b><span>Run the camera at 1.5 photos a second for 40 minutes. Load the wing joint gently to prove its strength. Check the radio, the return-home settings and Remote ID.</span></li>
       <li><b>First flights</b><span>Launch by hand, trim the aircraft, confirm the balance point and recover it in a net.</span></li>
       <li><b>Measure the aircraft</b><span>Slow down to find the stall. Glide with the motor off to measure drag. Log the power used in cruise, and tap the controls to see how quickly the nose settles.</span></li>
       <li><b>First maps</b><span>Let the autopilot fly small surveys, then build up to 100 hectares. Objects of known size on the ground will check the 3 cm detail.</span></li>
@@ -451,6 +469,6 @@
   <div class="row" id="links"><a class="btn hot" href="mailto:ethandiaznm@gmail.com">ethandiaznm@gmail.com</a></div>
   <small>Ethan Diaz, New Mexico State University</small>
 </div></footer>
-<script type="module" src="js/main.js?v=3"></script>
+<script type="module" src="js/main.js?v=4"></script>
 </body>
 </html>
