@@ -79,7 +79,7 @@ function place() {
   bar.set(top('#about') < mid ? '#about' : top('#work') < mid ? '#work' : '#top');
 }
 addEventListener('scroll', place, { passive: true }); addEventListener('scrollend', place);
-[$('#work h2'), $('#about h2')].forEach(type.arm);
+[$('#work h2'), $('#about h2'), ...$$('.rh')].forEach(type.arm);
 
 /* ---- A/B figures ---- */
 $$('.demo').forEach(d => {
@@ -199,11 +199,12 @@ $$('.demo').forEach(d => {
 
 // resume timeline: the line fills to 62% of the screen height
 {
-  const rail = $('.roles'), cards = $$('.roles .role');
+  const rail = $('.roles'), cards = $$('.roles .role'), top = $('.open');
   let due = false;
   const fill = () => {
     due = false;
     const b = rail.getBoundingClientRect(); if (!b.height) return;
+    top.style.setProperty('--o', Math.min(1, scrollY / (innerHeight * .75)).toFixed(3)); // the opening drifts back as you leave it
     const y = innerHeight * .62, end = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
     rail.style.setProperty('--p', end ? 1 : Math.max(0, Math.min(1, (y - b.top - 44) / (b.height - 88))).toFixed(4));
     cards.forEach(c => c.classList.toggle('lit', end || c.getBoundingClientRect().top + 44 < y));

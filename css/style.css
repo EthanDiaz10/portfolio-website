@@ -179,13 +179,13 @@ table{font-size:13.5px}th,td{padding-right:8px}.seg button{padding:0 14px}}
 @media(max-width:520px){.stops{gap:4px}.stops button{min-width:0;padding:8px 4px;font-size:13px}}
 .stops img{width:52px;height:52px;border-radius:13px;border:1px solid var(--line);transition:transform .5s var(--ease)}
 .stops button:hover{color:var(--ink)}.stops button:hover img{transform:translateY(-4px)}.stops button:focus-visible{outline:2px solid var(--cool);outline-offset:2px}
-.roles{position:relative}.role{scroll-margin-top:4px}
+.roles{position:relative}.role{scroll-margin-top:22px}
 @keyframes lift{from{opacity:0;transform:translateY(22px)}}
 @media(prefers-reduced-motion:no-preference){
 .open>*{animation:lift 1s var(--ease) both}.open>:nth-child(2){animation-delay:.09s}.open>:nth-child(3){animation-delay:.18s}.open>:nth-child(4){animation-delay:.3s}
-.js .roles .role>*,.js .roles .role>ul:not(.chips)>li{transition:opacity .8s var(--ease),transform .9s var(--ease)}
-.js .roles .role:not(.in)>header,.js .roles .role:not(.in)>.chips,.js .roles .role:not(.in)>.more,.js .roles .role:not(.in)>ul:not(.chips)>li{opacity:0;transform:translateY(16px)}
-.js .roles .role.in>header{transition-delay:.1s}.js .roles .role.in>ul:not(.chips)>li:nth-child(1){transition-delay:.22s}.js .roles .role.in>ul:not(.chips)>li:nth-child(2){transition-delay:.32s}.js .roles .role.in>ul:not(.chips)>li:nth-child(3){transition-delay:.42s}.js .roles .role.in>.chips,.js .roles .role.in>.more{transition-delay:.5s}
+.js #case-resume .role>*,.js #case-resume .role>ul:not(.chips)>li{transition:opacity .8s var(--ease),transform .9s var(--ease)}
+.js #case-resume .role:not(.in)>header,.js #case-resume .role:not(.in)>.chips,.js #case-resume .role:not(.in)>.more,.js #case-resume .role:not(.in)>ul:not(.chips)>li{opacity:0;transform:translateY(16px)}
+.js #case-resume .role.in>header{transition-delay:.1s}.js #case-resume .role.in>ul:not(.chips)>li:nth-child(1){transition-delay:.22s}.js #case-resume .role.in>ul:not(.chips)>li:nth-child(2){transition-delay:.32s}.js #case-resume .role.in>ul:not(.chips)>li:nth-child(3){transition-delay:.42s}.js #case-resume .role.in>.chips,.js #case-resume .role.in>.more{transition-delay:.5s}
 }
 @media(min-width:1040px){
 .roles::before,.roles::after{content:"";position:absolute;left:-35px;top:44px;bottom:44px;width:2px;border-radius:2px;background:var(--line)}
@@ -193,7 +193,7 @@ table{font-size:13.5px}th,td{padding-right:8px}.seg button{padding:0 14px}}
 .roles .role{position:relative}.roles .role::before{content:"";position:absolute;z-index:1;left:-41px;top:38px;width:12px;height:12px;border-radius:50%;background:#0d0d0d;border:2px solid #3a3a3a;transition:background .5s,border-color .5s,box-shadow .5s}
 .roles .role.lit::before{background:var(--c);border-color:var(--c);box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 18%,transparent)}
 }
-@media print{.open{min-height:0}.js .roles .role *{opacity:1!important;transform:none!important}}
+@media print{.open{min-height:0}.js #case-resume .role *{opacity:1!important;transform:none!important}}
 
 /* soft color behind each section, same idea as the resume opening */
 .hero,.job,.about,.end,.case:not(#case-resume){position:relative;isolation:isolate}
@@ -258,3 +258,14 @@ table{font-size:13.5px}th,td{padding-right:8px}.seg button{padding:0 14px}}
 @keyframes letter{from{opacity:0;transform:translateY(105%) rotate(5deg)}}
 }
 @media print{.armed .w{opacity:1!important}}
+
+/* resume: small touches while scrolling */
+@media(prefers-reduced-motion:no-preference){
+.open>*{opacity:calc(1 - var(--o,0));translate:0 calc(var(--o,0)*70px);scale:calc(1 - var(--o,0)*.05)}
+.js #case-resume .role{transform:translateY(34px) scale(.975)}.js #case-resume .role.in{transform:none}
+.role .logo{transition:scale .9s var(--ease) .15s}.js .role:not(.in) .logo{scale:.72}
+.role b{transition:color 1s .75s}.js .role:not(.in) b{color:var(--mid)}
+.js .skills dl>div{transition:opacity .8s var(--ease),translate .8s var(--ease)}.js .skills:not(.in) dl>div{opacity:0;translate:-14px 0}
+.js .skills.in dl>div:nth-child(2){transition-delay:.12s}.js .skills.in dl>div:nth-child(3){transition-delay:.24s}
+}
+@media print{.open>*{opacity:1!important;translate:none!important;scale:none!important}}
