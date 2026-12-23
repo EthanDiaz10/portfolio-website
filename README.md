@@ -26,3 +26,5 @@ Then open <http://localhost:8000>. Opening `index.html` directly will not work, 
 To update the resume, replace `assets/ethan-diaz-resume.pdf` and keep the file name.
 
 After changing `css/style.css` or `js/main.js`, raise the `?v=` number on both links in `index.html` so browsers load the new version right away.
+
+Visitor counts use GoatCounter (no cookies): <https://ethandiaz.goatcounter.com>. The script tag is in `index.html`, and the page and click counts are in `js/main.js`.

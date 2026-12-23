@@ -3,6 +3,12 @@ import { robot } from './robot.js';
 import { survey } from './survey.js';
 import { letters, nav } from './motion.js';
 
+/* ---- Visitor counts (GoatCounter, set up in index.html). Does nothing where that script is absent. ---- */
+const waiting = [];
+const count = hit => { const g = window.goatcounter; if (g?.count) g.count(hit); else if (g) waiting.push(hit); };
+document.querySelector('#stats')?.addEventListener('load', () => waiting.splice(0).forEach(count));
+const clicked = (el, path, title) => el.addEventListener('click', () => count({ path, title, event: true }));
+
 /* ---- Contact links: fill these in. Empty ones stay hidden. ---- */
 const LINKS = {
   'ethandiaznm@gmail.com': 'mailto:ethandiaznm@gmail.com',
@@ -16,6 +22,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 $('#links').replaceChildren(...Object.entries(LINKS).filter(([, u]) => u).map(([name, url], i) => {
   const a = document.createElement('a');
   a.href = url; a.className = i ? 'btn quiet' : 'btn hot'; a.textContent = name;
+  clicked(a, url.startsWith('mailto') ? 'click-email' : `click-${name.toLowerCase()}`, name);
   if (!url.startsWith('mailto')) { a.target = '_blank'; a.rel = 'noopener'; }
   // Many people have no mail app set up, so the click also copies the address and says so
   else a.addEventListener('click', async () => {
@@ -30,7 +37,7 @@ $('#links').replaceChildren(...Object.entries(LINKS).filter(([, u]) => u).map(([
   return a;
 }));
 
-if (RESUME) { $('#pdf').href = RESUME; $('#pdf').hidden = false; }
+if (RESUME) { $('#pdf').href = RESUME; $('#pdf').hidden = false; clicked($('#pdf'), 'click-resume-pdf', 'Opened the resume PDF'); }
 
 /* ---- Title letters and the nav: js/motion.js ---- */
 const type = letters(calm);
@@ -47,6 +54,7 @@ function show(id) {
   for (const [k, c] of Object.entries(cases)) c.hidden = k !== id;
   document.title = id ? `${cases[id].dataset.name} | Ethan Diaz` : HOME_TITLE;
   now = id;
+  count({ path: `/${id || ''}`, title: id ? cases[id].dataset.name : 'Home' });
   const target = !id && !goingBack && location.hash.length > 1 && document.getElementById(location.hash.slice(1));
   const root = document.documentElement; root.style.scrollBehavior = 'auto';
   if (target) target.scrollIntoView(); else scrollTo(0, id ? 0 : goingBack ? homeY || $('#work').offsetTop : homeY);
