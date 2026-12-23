@@ -23,10 +23,3 @@ Then open <http://localhost:8000>. Opening `index.html` directly will not work, 
 | `assets/` | Images, logos and the resume PDF |
 
 To update the resume, replace `assets/ethan-diaz-resume.pdf` and keep the file name.
-
-## Before making this public
-
-- [ ] Advisor and lab OK for the telescope and Manta Mapper pages
-- [ ] Group member's OK for the lens picture (`assets/sxr-pfl.webp`)
-- [ ] BENTO team knows their sub and drawing are on the site
-- [ ] Own photo in place of the robot kit photo (`assets/robot-kit.webp`)
