@@ -1,6 +1,7 @@
 import { SECTIONS } from './wing-sections.js';
 import { robot } from './robot.js';
 import { survey } from './survey.js';
+import { letters, nav } from './motion.js';
 
 /* ---- Contact links: fill these in. Empty ones stay hidden. ---- */
 const LINKS = {
@@ -21,6 +22,10 @@ $('#links').replaceChildren(...Object.entries(LINKS).filter(([, u]) => u).map(([
 
 if (RESUME) { $('#pdf').href = RESUME; $('#pdf').hidden = false; }
 
+/* ---- Title letters and the nav: js/motion.js ---- */
+const type = letters(calm);
+const bar = nav(hash => { if (hash === '#work' || hash === '#about') type.arm($(`${hash} h2`)); else if (hash === '#top' && !now && scrollY > innerHeight) type.arm($('.name')); });
+
 /* ---- Pages: #manta-mapper etc. open a case study, anything else is home ---- */
 const home = $('#home'), cases = Object.fromEntries($$('.case').map(c => [c.id.slice(5), c]));
 const HOME_TITLE = document.title;
@@ -32,13 +37,13 @@ function show(id) {
   for (const [k, c] of Object.entries(cases)) c.hidden = k !== id;
   document.title = id ? `${cases[id].dataset.name} | Ethan Diaz` : HOME_TITLE;
   now = id;
-  const nr = $('.nav a[href="#resume"]'); id === 'resume' ? nr.setAttribute('aria-current', 'page') : nr.removeAttribute('aria-current');
   const target = !id && !goingBack && location.hash.length > 1 && document.getElementById(location.hash.slice(1));
   const root = document.documentElement; root.style.scrollBehavior = 'auto';
   if (target) target.scrollIntoView(); else scrollTo(0, id ? 0 : goingBack ? homeY || $('#work').offsetTop : homeY);
   goingBack = false;
   root.style.scrollBehavior = '';
-  watch();
+  watch(); place(); bar.open();
+  if (id) type.play($('h1', cases[id])); else if (!target && scrollY < 10) type.play($('.name'));
 }
 function route() {
   const id = slug();
@@ -66,11 +71,15 @@ const seen = new IntersectionObserver(es => es.forEach(e => {
 }), { rootMargin: '0px 0px -8% 0px' });
 const watch = () => $$('.rv:not(.in)').forEach(e => seen.observe(e));
 
-const spy = new IntersectionObserver(es => es.forEach(e => {
-  const a = $(`.nav a[href="#${e.target.id}"]`);
-  if (a) e.isIntersecting ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
-}), { rootMargin: '-45% 0px -50% 0px' });
-$$('#work,#about').forEach(s => spy.observe(s));
+// Which tab is lit: the open page, or the section in the middle of the screen
+function place() {
+  if (now) return bar.set(now === 'resume' ? '#resume' : '#work');
+  if (bar.held()) return;
+  const mid = innerHeight * .5, top = q => $(q).getBoundingClientRect().top;
+  bar.set(top('#about') < mid ? '#about' : top('#work') < mid ? '#work' : '#top');
+}
+addEventListener('scroll', place, { passive: true }); addEventListener('scrollend', place);
+[$('#work h2'), $('#about h2')].forEach(type.arm);
 
 /* ---- A/B figures ---- */
 $$('.demo').forEach(d => {

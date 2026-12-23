@@ -17,6 +17,7 @@ Then open <http://localhost:8000>. Opening `index.html` directly will not work, 
 | `index.html` | All the text: home page, case studies and resume page |
 | `css/style.css` | Colors, layout and animation styles |
 | `js/main.js` | Page switching, scroll effects and the wing on the home page |
+| `js/motion.js` | Title letters and the folding menu bar |
 | `js/wing-sections.js` | Wing shape, taken from the Manta Mapper CAD |
 | `js/survey.js` | Manta Mapper mapping flight animation |
 | `js/robot.js` | Robot simulation |
