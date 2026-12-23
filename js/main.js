@@ -19,7 +19,11 @@ $('#links').replaceChildren(...Object.entries(LINKS).filter(([, u]) => u).map(([
   if (!url.startsWith('mailto')) { a.target = '_blank'; a.rel = 'noopener'; }
   // Many people have no mail app set up, so the click also copies the address and says so
   else a.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(name); } catch { return; }
+    try { await navigator.clipboard.writeText(name); } catch {
+      // Older or stricter browsers: copy through a hidden text box instead
+      const t = document.createElement('textarea'); t.value = name; t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select();
+      const ok = document.execCommand('copy'); t.remove(); if (!ok) return;
+    }
     a.style.minWidth = `${a.offsetWidth}px`; a.style.justifyContent = 'center'; a.setAttribute('aria-live', 'polite'); a.textContent = 'Email copied';
     clearTimeout(a._t); a._t = setTimeout(() => { a.textContent = name; }, 2200);
   });
