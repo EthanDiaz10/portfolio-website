@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ethan Diaz</title>
+<meta name="claude:search" content="A personal engineering portfolio website. Visitors browse five project case studies (a flying-wing UAV, a small submersible, an adjustable race seat, a soft X-ray telescope and an autonomous robot) with CAD renders, CFD images and results. Dark, minimal design with a very large name, coral and blue accents, smooth transitions and a line-drawn aircraft with air flowing over it.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Engineering portfolio of Ethan Diaz: aircraft, submersibles, race car ergonomics and space instruments, from CAD and simulation to parts ready for the shop.">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body id="top">
+<a class="skip" href="#work">Skip to work</a>
+<nav class="nav" aria-label="Main">
+  <a href="#top">Home</a><a href="#work">Projects</a><a href="#resume">Resume</a><a href="#about">About</a><a class="btn" href="#contact">Contact</a>
+</nav>
+
+<main id="home">
+  <section class="hero wrap">
+    <figure class="craft">
+      <canvas id="craft" role="img" aria-label="Line drawing of the Manta Mapper flying wing, made from cross-sections of its CAD model, with air flowing over it"></canvas>
+    </figure>
+    <div class="intro">
+      <h1><span class="hello rise">Hi, I'm</span> <span class="name rise" style="--i:1">Ethan<br>Diaz</span></h1>
+      <p class="say rise" style="--i:3">Mechanical &amp; Aerospace Engineering</p>
+      <p class="sub rise" style="--i:4">New Mexico State University</p>
+      <div class="row rise" style="--i:5"><a class="btn hot" href="#work">See my work</a><a class="btn quiet" href="#contact">Get in touch</a></div>
+    </div>
+  </section>
+
+  <section class="sect wrap" id="work">
+    <h2>Selected projects</h2>
+
+    <article class="job rv" data-id="manta-mapper" style="--c:#ff7a59">
+      <a class="shot" href="#manta-mapper" tabindex="-1" aria-hidden="true"><img src="assets/manta-hero.webp" alt=""></a>
+      <div>
+        <p class="tags">Frontera Lab at NMSU</p>
+        <h3>A 2.0 m flying wing that maps 100 hectares per flight</h3>
+        <p class="key">Six design versions, three levels of aerodynamic analysis</p>
+        <p class="txt">Designed from scratch, then redesigned from the inside out after an optimized version turned out not to fit its own battery. The printed test aircraft is ready to fabricate.</p>
+        <ul class="chips"><li>Python</li><li>OpenFOAM</li><li>VSPAERO</li><li>SolidWorks</li></ul>
+        <a class="more" href="#manta-mapper">Read case study <span class="arr">→</span></a>
+      </div>
+    </article>
+
+    <article class="job rv" data-id="bento" style="--c:#6ea0ff">
+      <a class="shot" href="#bento" tabindex="-1" aria-hidden="true"><img src="assets/bento-iso.webp" alt=""></a>
+      <div>
+        <p class="tags">Hydrodynamics and analysis lead, NMSU Kraken Submersibles</p>
+        <h3>Fixing a RoboSub vehicle that would have flipped at full thrust</h3>
+        <p class="key">Predicted pitch cut from 60° to about 15°</p>
+        <p class="txt">I checked the design before anything was cut, found three serious problems, and released 11 machine-shop drawings with each one fixed.</p>
+        <ul class="chips"><li>OpenFOAM</li><li>CalculiX</li><li>SolidWorks API</li></ul>
+        <a class="more" href="#bento">Read case study <span class="arr">→</span></a>
+      </div>
+    </article>
+
+    <article class="job rv" data-id="sxr-telescope" style="--c:#5cc8d8">
+      <a class="shot" href="#sxr-telescope" tabindex="-1" aria-hidden="true"><img src="assets/sxr-front.webp" alt=""></a>
+      <div>
+        <p class="tags">Undergraduate research, Frontera Lab at NMSU</p>
+        <h3>A soft X-ray telescope for a sounding rocket</h3>
+        <p class="key">16 lenses, 303 parts, no clashes</p>
+        <p class="txt">The telescope focuses X-rays with tiny 3D-printed lenses on a membrane 250 nm thick. My job is to design an instrument that keeps them alive through launch.</p>
+        <ul class="chips"><li>SolidWorks API</li><li>Python</li><li>Vacuum and vibration</li></ul>
+        <a class="more" href="#sxr-telescope">Read case study <span class="arr">→</span></a>
+      </div>
+    </article>
+
+    <article class="job rv" data-id="baja-seat" style="--c:#f4b942">
+      <a class="shot" href="#baja-seat" tabindex="-1" aria-hidden="true"><img src="assets/seat-iso.webp" alt=""></a>
+      <div>
+        <p class="tags">Ergonomics team lead, NMSU Baja Racing</p>
+        <h3>A reclined seat that got a finished car through tech inspection</h3>
+        <p class="key">Over 5 in more helmet clearance, no changes to the frame</p>
+        <p class="txt">The chassis was already welded when a safety check showed it would fail the helmet rule. I moved the driver instead of the roof.</p>
+        <ul class="chips"><li>SolidWorks</li><li>Ergonomics</li><li>Brackets and linkages</li></ul>
+        <a class="more" href="#baja-seat">Read case study <span class="arr">→</span></a>
+      </div>
+    </article>
+
+    <article class="job rv" data-id="clearing-robot" style="--c:#b79cff">
+      <a class="shot lit-card" href="#clearing-robot" tabindex="-1" aria-hidden="true"><img src="assets/robot-kit.webp" alt=""></a>
+      <div>
+        <p class="tags">Class project at NMSU</p>
+        <h3>A robot that finds objects and pushes them out of its arena</h3>
+        <p class="key">Patrols, scans, lines up and clears, all on its own</p>
+        <p class="txt">I programmed a small four-wheeled robot to guard a taped square. The best fixes were a smarter trigger for its scan and two wooden pencils.</p>
+        <ul class="chips"><li>C++</li><li>Arduino</li><li>Sensors</li><li>State machines</li></ul>
+        <a class="more" href="#clearing-robot">Read case study <span class="arr">→</span></a>
+      </div>
+    </article>
+  </section>
+
+  <section class="about sect" id="about"><div class="wrap">
+    <div class="bio">
+      <div class="face rv"><img src="assets/ethan.webp" width="968" height="1209" alt="Ethan Diaz smiling by a river at night"></div>
+      <div class="rv">
+        <h2>Hey, I'm Ethan!</h2>
+        <p class="big">I'm a Mechanical and Aerospace Engineering student at New Mexico State University with a passion for motorsports, robotics, aerospace and other high-performance systems, and figuring out how things work—and how to make them work better.</p>
+        <p>I enjoy bringing ideas to life, whether that's designing components, running simulations, or getting my hands dirty building and testing something.</p>
+        <p>I'm naturally curious, always up for a challenge, and excited to pursue a career where engineering, innovation, and teamwork come together to push the boundaries of what's possible.</p>
+        <div class="row"><a class="btn hot" href="#resume">See my resume</a><a class="btn quiet" href="#contact">Get in touch</a></div>
+      </div>
+    </div>
+  </div></section>
+</main>
+
+<!-- ============ Manta Mapper ============ -->
+<article class="case wrap" id="case-manta-mapper" style="--c:#ff7a59" data-name="Manta Mapper">
+  <a class="back" href="#work"><span class="arr">←</span> Back to work</a>
+  <h1>Manta Mapper, a flying wing for mapping rangeland</h1>
+  <p class="lead">A 2.0 m blended-wing-body UAV that maps 100 hectares per flight and watches controlled burns from a safe distance. I am designing and building it from scratch.</p>
+  <dl class="facts"><div><dt>Tools</dt><dd>Python, AeroSandbox, VSPAERO, OpenFOAM, CadQuery, SolidWorks</dd></div><div><dt>Status</dt><dd>Ongoing</dd></div></dl>
+  <div class="shot lead-img"><img src="assets/manta-v6-front.webp" alt="CAD render of the finished Manta Mapper design from the front, a white flying wing with a black nose"></div>
+  <div class="nums rv"><div><b>2.0 m</b><span>wingspan, tailless with drooped tip fins</span></div><div><b>100 ha</b><span>per flight at 3 cm per pixel, under 400 ft</span></div><div><b>2.06 kg</b><span>flying weight of the printed test build</span></div><div><b>37 min</b><span>mapping flight, about 1,170 photos</span></div></div>
+  <p class="lead rv" style="font-size:15px;margin-top:22px">The aircraft has not flown yet, so every performance number here is a prediction.</p>
+
+  <section class="part first rv"><h2>The problem</h2><div class="body">
+    <p>Rangeland, orchards and flood channels in southern New Mexico are open, flat and often hundreds of hectares. By my estimate a typical mapping quadcopter covers about 79 ha per battery. A professional mapping wing covers far more but costs about $17,500. I wanted long range at low cost, easy to repair and open to any camera.</p>
+    <p>A blended wing body suits the job because the pod makes lift while it carries the payload. The cost is stability: the balance point has to stay inside a band <strong>about 15 mm long</strong>, and very little stops the nose swinging from side to side.</p>
+  </div></section>
+
+  <section class="part rv"><h2>What it will do</h2><div class="body">
+    <p>I designed it for range scientists checking plant cover and erosion, growers with large orchards, and crews who inspect flood channels after storms. They need to see the same ground again and again, in more detail than a satellite gives.</p>
+    <div class="demo sim">
+      <canvas id="survey" role="img" aria-label="Animation of the aircraft flying 22 parallel lines over a one kilometer square, uncovering a map as it goes"></canvas>
+      <div>
+        <ol class="states">
+          <li data-st="launch"><b>Launch</b><span>The pilot stands in the middle and keeps the aircraft in sight.</span></li>
+          <li data-st="fly"><b>Survey</b><span>The autopilot flies the lines at about 100 m, with the camera pointing straight down.</span></li>
+          <li data-st="map"><b>Map</b><span>Software stitches the overlapping photos into one map and a 3D model.</span></li>
+        </ol>
+        <dl class="tally"><div><dt>Line</dt><dd>0 of 22</dd></div><div><dt>Photos</dt><dd>0</dd></div><div><dt>Mapped</dt><dd>0 ha</dd></div></dl>
+      </div>
+    </div>
+    <p class="note">The planned survey, sped up from 37 minutes. The ground is made up.</p>
+    <p>Each pixel of the finished map covers <strong>3 cm of ground</strong>. Repeat the same flight a few months later and the two maps show what changed.</p>
+    <p>The second job is watching controlled burns. The aircraft would stay outside the smoke and track where the edge of the fire is and how it spreads. That job is for the final aircraft, which also carries an AMD vision computer. The software that finds the fire's edge is still to be written.</p>
+  </div></section>
+
+  <section class="part rv"><h2>Trusting the model, then catching it out</h2><div class="body">
+    <p>An optimizer with ten shape variables gave me a 1.67 m wing with comfortable yaw damping. Before accepting it, I rebuilt it in VSPAERO, and the two did not agree. My own code applied rotation rates about the nose instead of the center of gravity, 0.26 m further back. The real design failed. I fixed the code, added a test so the error cannot return, and the wing grew to 1.84 m.</p>
+    <p>The two tools still placed the neutral point 8 mm apart. To settle it I ran the wing in OpenFOAM on three meshes, up to 4.7 million cells. The result landed <strong>within about 1% of the mean chord</strong> of my own value.</p>
+    <figure><div class="shot"><img src="assets/manta-cfd.webp" alt="CFD surface pressure on the wing, red along the leading edge" loading="lazy"></div><figcaption>Surface pressure at cruise on the 1.84 m version. Red is suction.</figcaption></figure>
+  </div></section>
+
+  <section class="part rv"><h2>The version that failed</h2><div class="body">
+    <p>For a larger mission I let the optimizer loose again. It tried 477 designs, passed 146 and picked a 1.87 m wing that met every limit on paper. Then I placed the real parts inside it in 3D, and they did not fit. The computer bay, battery and camera could not all sit where the balance point needed them. My code had only compared floor areas.</p>
+    <p>So I turned the process around. Real parts go in first, where the balance needs them. The pod is drawn around them, and only then is the wing sized and checked.</p>
+    <figure><div class="shot"><img src="assets/manta-evolution.webp" alt="Six wing planforms at the same scale, from the 1.53 m baseline to the 2.00 m version 6" loading="lazy"></div><figcaption>Every version at the same scale.</figcaption></figure>
+  </div></section>
+
+  <section class="part rv"><h2>The finished design</h2><div class="body">
+    <p>Version 6 is the design I froze: a 2.0 m wing with a hand launch. The CAD covers the whole test aircraft, down to the screws, straps and zip ties.</p>
+    <figure><div class="shot"><img src="assets/manta-v6-rear.webp" alt="CAD render from behind, showing the propeller and roof hatch" loading="lazy"></div><figcaption>CAD of version 6 from behind. The propeller folds.</figcaption></figure>
+    <figure><div class="shot fill"><img src="assets/manta-v6-inside.webp" alt="See-through pod with the battery, electronics sled and Raspberry Pi inside" loading="lazy"></div><figcaption>Inside the pod. The battery tray slides 10 mm either way to set the balance, and the flight electronics lift out on one sled.</figcaption></figure>
+    <figure><div class="shot"><img src="assets/manta-v6-explode.webp" alt="Exploded view of the aircraft with pod sections, wings, elevons, spars, electronics and motor separated" loading="lazy"></div><figcaption>Taken apart: four printed pod sections, foam wings on a carbon spar that steps down in three sizes, and separate tip fins.</figcaption></figure>
+    <figure><div class="shot"><img src="assets/manta-top.webp" alt="Top view of the Manta Mapper in SolidWorks" loading="lazy"></div><figcaption>Top view in SolidWorks.</figcaption></figure>
+  </div></section>
+
+  <section class="part rv"><h2>The electronics</h2><div class="body">
+    <p>The test aircraft flies itself and carries one job's worth of payload: a camera and a small computer to run it.</p>
+    <div class="demo board"><div class="map"><img src="assets/manta-v6-board.webp" alt="Top view through the pod with nine electronic parts numbered" loading="lazy"><i style="left:33.6%;top:29.6%">1</i><i style="left:59.3%;top:30.2%">2</i><i style="left:72.0%;top:30.8%">3</i><i style="left:50.0%;top:38.8%">4</i><i style="left:51.9%;top:55.1%">5</i><i style="left:27.1%;top:82.6%">6</i><i style="left:37.0%;top:79.2%">7</i><i style="left:46.2%;top:82.6%">8</i><i style="left:71.7%;top:84.3%">9</i></div><ol><li><b>Raspberry Pi 4</b><span>Saves the photos and logs when each one was taken.</span></li><li><b>Camera</b><span>12 megapixels, looking straight down through the floor.</span></li><li><b>Remote ID</b><span>Broadcasts the aircraft's position, as the FAA requires. It has its own battery.</span></li><li><b>GPS and compass</b><span>Tells the autopilot where it is.</span></li><li><b>Battery</b><span>Four cells in series, two in parallel, 9,000 mAh.</span></li><li><b>Flight controller</b><span>Runs the ArduPilot autopilot, steers the aircraft and triggers the camera.</span></li><li><b>Airspeed sensor</b><span>Reads the probe in the nose, so the aircraft stays above its stall speed.</span></li><li><b>Telemetry radio</b><span>Sends live flight data to a laptop on the ground.</span></li><li><b>Speed controller</b><span>Rated for 80 A, and drives the motor.</span></li></ol></div>
+    <p>The flight controller triggers the camera <strong>by distance, not by time</strong>, so the photos stay evenly spaced when the wind changes the ground speed. The Raspberry Pi logs the moment of each exposure, which gives every photo an accurate place on the map.</p>
+    <p>If the radio link drops, the battery runs low or the aircraft leaves its set area, the plan is for it to fly home by itself. All the flight electronics sit on one tray, so they can be wired and tested on a bench before they go in.</p>
+  </div></section>
+
+  <section class="part rv"><h2>Ready to fabricate</h2><div class="body">
+    <p>The first aircraft to fly is a cheaper twin of the final one: same shape, balance and spar, with a printed pod and foam wings. If the first launch goes badly, it breaks foam and plastic. The CAD is generated from Python, so a layout change updates the parts, masses and clearance checks together.</p>
+    <p>Before printing, I went through the pod part by part and fixed six problems, including a wing-root wall that repeated tip strikes would have loaded to 156% of its limit. A boss around each spar sleeve brought it down to 28%.</p>
+    <div class="tbl"><table><thead><tr><th>Flight-readiness check</th><th>Result</th><th>Limit</th></tr></thead><tbody>
+      <tr><td>Stall speed</td><td>8.77 m/s</td><td>9 m/s or less</td></tr><tr><td>Static margin</td><td>7.6 to 9.5%</td><td>5 to 15%</td></tr><tr><td>Thrust-to-weight</td><td>1.04</td><td>0.6 or more</td></tr><tr><td>Climb rate</td><td>8.4 m/s</td><td>2.5 m/s or more</td></tr><tr><td>Flying weight</td><td>2,057 g</td><td>2,252 g or less</td></tr></tbody></table></div>
+    <figure><div class="shot fill"><img src="assets/manta-print.webp" alt="Grey 3D-printed pod parts on a printer bed" loading="lazy"></div><figcaption>First 1:3 scale pod parts, supports still attached.</figcaption></figure>
+  </div></section>
+
+  <section class="part rv"><h2>The test flights</h2><div class="body">
+    <p>The first aircraft carries only the mapping camera. Its job is to prove the design one step at a time.</p>
+    <ol class="steps">
+      <li><b>Bench tests</b><span>Run the camera at 1.5 photos a second for 40 minutes. Check the radio, the return-home settings and Remote ID.</span></li>
+      <li><b>First flights</b><span>Launch by hand, trim the aircraft, confirm the balance point and recover it in a net.</span></li>
+      <li><b>Measure the aircraft</b><span>Slow down to find the stall. Glide with the motor off to measure drag. Log the power used in cruise, and tap the controls to see how quickly the nose settles.</span></li>
+      <li><b>First maps</b><span>Let the autopilot fly small surveys, then build up to 100 hectares. Objects of known size on the ground will check the 3 cm detail.</span></li>
+      <li><b>Burn watching</b><span>Later, with the final aircraft and the vision computer.</span></li>
+    </ol>
+    <p>Each result gets compared with my predictions. The stall speed should land within 1 m/s, and drag and cruise power within 15%. I will watch two things most closely: the side-to-side damping, which is close to its minimum, and the stall speed, which CFD could not settle.</p>
+  </div></section>
+  <a class="next" href="#bento"><div><span>Next project</span><strong>BENTO, a RoboSub submersible</strong></div><span class="arr">→</span></a>
+</article>
+
+<!-- ============ BENTO ============ -->
+<article class="case wrap" id="case-bento" style="--c:#6ea0ff" data-name="BENTO">
+  <a class="back" href="#work"><span class="arr">←</span> Back to work</a>
+  <h1>Taking BENTO from a sub that would flip to one ready to build</h1>
+  <p class="lead">BENTO is our small second vehicle for RoboSub. Analysis of the Rev C design showed it would pitch about 60° at full thrust, could not seal its lid, and had no ballast plan. Rev D fixes all three.</p>
+  <dl class="facts"><div><dt>Role</dt><dd>Hydrodynamics and analysis lead</dd></div><div><dt>Team</dt><dd>NMSU Kraken Submersibles</dd></div><div><dt>When</dt><dd>Sep to Dec 2026</dd></div><div><dt>Status</dt><dd>Approved, in fabrication</dd></div></dl>
+  <div class="shot lead-img"><img src="assets/bento-iso.webp" alt="BENTO in CAD: a latched electronics box with a red lid and an oval front window, surrounded by thrusters"></div>
+  <div class="nums rv"><div><b>60° to ~15°</b><span>predicted pitch at full surge</span></div><div><b>2% to 24%</b><span>lid gasket squeeze</span></div><div><b>+0.9%</b><span>buoyancy reserve, rule is at least +0.5%</span></div><div><b>11</b><span>drawings released to the machine shop</span></div></div>
+
+  <section class="part first rv"><h2>My part in it</h2><div class="body">
+    <p>A teammate designed the Rev C vehicle around the multi-thruster layout I had proposed. My role was to check that design before anything was cut. Analysis alone would have handed the team a list of problems, so I built and verified a fix for each one in a copy of the CAD. The original files stayed untouched and the team could compare both.</p>
+    <p>Every flow and stress run used open-source solvers, and every CAD change went through a Python script driving the SolidWorks API, so the full set of checks could be rerun in minutes.</p>
+  </div></section>
+
+  <section class="part rv"><h2>Full thrust would have pitched it over</h2><div class="body">
+    <p>The six-thruster layout controls five axes but not pitch, so every thrust line has to pass close to the center of gravity. In Rev C the horizontal thrusters pushed 16 mm above it, more than the hull could resist.</p>
+    <div class="demo" data-s="a">
+      <div class="seg" role="group" aria-label="Design revision"><button data-set="a">Rev C</button><button data-set="b">Rev D</button></div>
+      <svg viewBox="-294.09 -135.43 616.63 256.5" role="img" aria-label="Side view of BENTO with the thrust line shown against the center of gravity">
+        <image href="assets/bento-side.webp" x="-294.09" y="-135.43" width="616.63" height="256.5" opacity=".55"/>
+        <g class="a"><line x1="-290" x2="318" y1="-16" y2="-16" stroke="#ff8a70" stroke-width="3"/></g>
+        <g class="b"><rect x="-290" y="5.7" width="608" height="20" fill="#f3f2ee" opacity=".3"/><line x1="-290" x2="318" y1="21" y2="21" stroke="#fff" stroke-width="3"/></g>
+        <circle r="9" fill="#0d0d0d" stroke="#fff" stroke-width="2.5"/><path d="M0-9A9 9 0 0 1 9 0H0Z M0 9A9 9 0 0 1-9 0H0Z" fill="#fff"/>
+      </svg>
+      <div class="read"><div><b data-a="16 mm above" data-b="5.7 to 25.7 mm below">16 mm above</b><span>thrust line, relative to the center of gravity (marked)</span></div><div><b data-a="About 60°" data-b="About 15°">About 60°</b><span>predicted pitch at full surge</span></div></div>
+    </div>
+    <p><strong>Ballast could never fix it.</strong> The thrust line sat almost exactly at the center of buoyancy, so adding weight low down grew the disturbing arm and the righting arm by the same amount. The thrusters themselves had to move.</p>
+    <p>My first idea, slotting the thruster holes, left only 0.6 mm of material between slots. The final part is a 6061 plate that carries each thruster and clamps to the mount outside its footprint. It has 20 mm of travel, so the final height is set at the pool.</p>
+    <figure><div class="shot"><img src="assets/bento-adapter.webp" alt="Shop drawing of the thruster adapter plate" loading="lazy"></div><figcaption>The adapter plate that solves the pitch problem, 82 × 36 × 5 mm. Make four.</figcaption></figure>
+    <figure><div class="shot lit-card"><img src="assets/bento-plate.webp" alt="CAD of a thruster behind its mount plate, held by two nuts in vertical slots" loading="lazy"></div><figcaption>The plate each adapter bolts to. Loosen the two nuts and the thruster slides up or down in the slots.</figcaption></figure>
+  </div></section>
+
+  <section class="part rv"><h2>What the CFD added</h2><div class="body">
+    <p>The thrust and balance numbers showed the thrusters were too high. CFD showed how far down they should go. I ran the full vehicle in OpenFOAM, with all six thrusters and the latches, on 1.7 million cells at 0.25, 0.5 and 1 m/s.</p>
+    <figure><div class="shot fill"><img src="assets/bento-flow.webp" alt="Streamlines flowing around BENTO, with high pressure in red on its front" loading="lazy"></div><figcaption>Water flowing past BENTO at 0.5 m/s, from left to right.</figcaption></figure>
+    <p>The flow also pushes down on the front of the sub, which <strong>tips the nose down</strong>. That push grows with drag, so a thrust line about 21 mm below the center of gravity cancels it at any steady speed. The adapter plates can reach that height.</p>
+    <figure><div class="shot"><img src="assets/bento-pressure.webp" alt="Surface pressure on BENTO, deep red across the flat front and window" loading="lazy"></div><figcaption>Surface pressure. Red is high, and it covers the flat front and window.</figcaption></figure>
+    <p>The blunt front also sets the drag. The drag coefficient is 0.84, and over 95% of it is pressure drag. At 1 m/s that is 27 N, well within the 114 N the thrusters can push.</p>
+    <figure><div class="shot fill"><img src="assets/bento-wake.webp" alt="Side slice of water speed around BENTO with a long slow wake behind it" loading="lazy"></div><figcaption>Side slice at 0.5 m/s. The dark area is slow water in the wake.</figcaption></figure>
+  </div></section>
+
+  <section class="part rv"><h2>The latches could not squeeze the gasket</h2><div class="body">
+    <p>I modeled the lid and gasket in CalculiX with the real latch rating. The lid was fine, at 24 MPa against 276 MPa yield. But the solid 3 mm EPDM gasket only reached about 2% squeeze, and a face seal wants roughly 15 to 30%.</p>
+    <p>Stronger latches would have needed about eight times the force. Closed-cell sponge in the same footprint gets to 24% with the latches we already had. I also moved the latch screws, which had been cutting into the seal, onto bonded pads with blind holes.</p>
+    <figure><div class="shot"><img src="assets/bento-lid.webp" alt="Stress map of the lid at depth" loading="lazy"></div><figcaption>Lid stress at 7 ft with all 8 latches. The plate was never the problem.</figcaption></figure>
+  </div></section>
+
+  <section class="part rv"><h2>A datasheet number that would have sunk it</h2><div class="body">
+    <p>My first ballast plate was 1.42 kg, sized from an older thruster listing of 344 g. The current figure is 427 g, about half a kilogram more across six thrusters. With the real number, that plate would have sunk the sub.</p>
+    <p>The ballast is now 0.58 kg in two bolt-on lead bars, for about +0.9% reserve. The final value gets trimmed at the first pool test.</p>
+  </div></section>
+
+  <section class="part rv"><h2>What comes next</h2><div class="body">
+    <p>The design passed its review and the team moved to fabrication. The pitch figures use estimated internals and the thrust line 4 mm below the center of gravity, before any tuning. Two values are left to the water on purpose: thruster height and lead mass. The enclosure immersion test comes first, then the full water test.</p>
+  </div></section>
+  <a class="next" href="#sxr-telescope"><div><span>Next project</span><strong>Soft X-ray telescope</strong></div><span class="arr">→</span></a>
+</article>
+
+<!-- ============ Baja seat ============ -->
+<article class="case wrap" id="case-baja-seat" style="--c:#f4b942" data-name="Baja seat">
+  <a class="back" href="#work"><span class="arr">←</span> Back to work</a>
+  <h1>One seat for every driver</h1>
+  <p class="lead">A safety check showed our Baja car would fail the helmet-clearance rule at competition, and the chassis was already built. I reclined the seat F1-style on bolt-on brackets, and the car passed tech with no changes to the frame.</p>
+  <dl class="facts"><div><dt>Role</dt><dd>Ergonomics team lead</dd></div><div><dt>Team</dt><dd>NMSU Baja Racing</dd></div><div><dt>Tools</dt><dd>SolidWorks, Python</dd></div></dl>
+  <div class="shot lead-img"><img src="assets/seat-iso.webp" alt="Reclined seat, helmet and controls inside the roll cage"></div>
+  <div class="nums rv"><div><b>15° to 33°</b><span>seat back angle from vertical</span></div><div><b>3.2 in</b><span>drop in helmet height</span></div><div><b>0</b><span>changes to the chassis</span></div><div><b>Passed</b><span>tech inspection at competition</span></div></div>
+
+  <section class="part first rv"><h2>The constraints</h2><div class="body">
+    <ul><li>The roof could not be raised, and cutting the roll cage was off the table that late in the season.</li><li>Any fix had to bolt on to existing hard points and be made in-house.</li><li>The wheel and pedals still had to line up with the driver.</li><li>It had to work for the whole roster, from about a 5th-percentile female to a 95th-percentile male.</li></ul>
+    <p>That left one thing to change: how the driver sits.</p>
+  </div></section>
+
+  <section class="part rv"><h2>Move the driver, not the roof</h2><div class="body">
+    <div class="demo" data-s="a">
+      <div class="seg" role="group" aria-label="Seat angle"><button data-set="a">Upright, 15°</button><button data-set="b">Reclined, 33°</button></div>
+      <div class="stack"><img class="a" src="assets/seat-15.webp" alt="Side view with the seat upright at 15 degrees"><img class="b" src="assets/seat-33.webp" alt="Side view with the seat reclined to 33 degrees"></div>
+      <div class="read"><div><b data-a="7.2 in" data-b="12.4 in">7.2 in</b><span>straight up to the side roof bars</span></div><div><b data-a="5.3 in, fails" data-b="9.5 in, clears">5.3 in, fails</b><span>measured the way the rule does, 6 in needed</span></div></div>
+    </div>
+    <p>Both views show the same tall driver, 35 in from hip to helmet top, checked in SolidWorks on our real chassis model.</p>
+    <p>Two steel L-brackets bolt to the existing seat mounts. Each has a pivot hole and an arc slot, so one bolt sets the angle. Reclining moves the shoulders back and the knees up, so the steering wheel sits on a pivot and tilts to suit. The hip point barely moves, which kept the pedals lined up.</p>
+  </div></section>
+
+  <section class="part rv"><h2>Extending it to every driver</h2><div class="body">
+    <p>After the season I developed the idea further in CAD. These parts are designed and checked in the model, not yet built. The seat adjusts from 27° to 33°, clamps to the rails with U-bolts instead of welds, and drives the pedal tray through a parallelogram linkage. Hip-to-pedal reach stays <strong>within 0.03 in</strong> across the whole range.</p>
+    <figure><div class="shot"><img src="assets/seat-linkage.webp" alt="Close-up of the seat bracket, blue link plate and pushrod to the pedal tray" loading="lazy"></div><figcaption>The blue link plate on the seat drives a turnbuckle pushrod to the pedal tray hinge.</figcaption></figure>
+    <div class="tbl"><table><thead><tr><th>Driver, hip to helmet</th><th>Recline</th><th>Clearance</th></tr></thead><tbody>
+      <tr><td>Small, 31 in</td><td>27.0°</td><td>11.1 in</td></tr><tr><td>Average, 33 in</td><td>30.0°</td><td>10.2 in</td></tr><tr><td>Tall, 35 in</td><td>33.0°</td><td>9.5 in</td></tr><tr><td>Very tall, 37 in</td><td>29.5°</td><td>6.8 in</td></tr><tr><td>Very tall, original seat</td><td>15.0°</td><td class="fail">3.4 in, fails</td></tr></tbody></table></div>
+    <p>Driver sizes are assumed lengths chosen to span the range, not measurements of our team. The tallest driver reclines less because the helmet meets the rear roll hoop first.</p>
+  </div></section>
+
+  <section class="part rv"><h2>Limits, and what I learned</h2><div class="body">
+    <p>A first hand calculation gives the U-bolt clamps a safety factor of about 1.7 against sliding, for a 230 lb driver and seat at 10 g. Pivot bolt shear and bracket bending are not checked yet.</p>
+    <p>Ergonomics is a system problem. Moving the seat changed the steering, pedals, reach and mounting all at once, and designing for a range of drivers instead of one person gave a stronger design.</p>
+  </div></section>
+  <a class="next" href="#clearing-robot"><div><span>Next project</span><strong>Autonomous object detection and removal robot</strong></div><span class="arr">→</span></a>
+</article>
+
+<!-- ============ SXR telescope ============ -->
+<article class="case wrap" id="case-sxr-telescope" style="--c:#5cc8d8" data-name="Soft X-ray telescope">
+  <a class="back" href="#work"><span class="arr">←</span> Back to work</a>
+  <h1>A soft X-ray telescope for a sounding rocket</h1>
+  <p class="lead">The mechanical design of a multi-channel solar telescope, from the nano-scale lens profile up to a vibration-isolated vacuum payload.</p>
+  <dl class="facts"><div><dt>Role</dt><dd>Undergraduate researcher</dd></div><div><dt>Group</dt><dd>Frontera Lab at New Mexico State</dd></div><div><dt>Status</dt><dd>NASA proposal sent</dd></div></dl>
+  <div class="shot lead-img"><img src="assets/sxr-front.webp" alt="SolidWorks assembly of the telescope: five front windows, telescope bodies, blue cameras in a see-through can"></div>
+  <div class="nums rv"><div><b>303</b><span>parts in the assembly, no clashes</span></div><div><b>16</b><span>lenses, each with its own focal length</span></div><div><b>250 nm</b><span>thickness of the membrane under each lens</span></div><div><b>37 kg</b><span>optical bench floating on 16 isolators</span></div></div>
+
+  <section class="part first rv"><h2>Why it is hard</h2><div class="body">
+    <p>The Sun's corona shines in soft X-rays, but the atmosphere absorbs them, so the instrument has to fly above about 100 km. A sounding rocket gives it roughly five to six minutes there.</p>
+    <p>Instead of mirrors, this telescope uses phase Fresnel lenses: concentric sawtooth rings, 3D printed onto a silicon nitride membrane about 1/300 the thickness of a human hair. That membrane has to survive launch vibration, launch noise and the drop from one atmosphere to vacuum.</p>
+    <figure><div class="shot"><img src="assets/sxr-lens.webp" alt="3D view of a round lens with a slice cut out, showing nine sawtooth rings" loading="lazy"></div><figcaption>A phase Fresnel lens cut open, drawn from my 100 mm demo. The lenses in the telescope are only 10 mm across.</figcaption></figure>
+  </div></section>
+
+  <section class="part rv"><h2>Can this lens fly?</h2><div class="body">
+    <p>The project started with one question: could a phase Fresnel lens fly on a sounding rocket at all? I designed a single telescope around one lens to explore it.</p>
+    <p>The lens sits in a black one-inch tube between two threaded rings. Turning the rings sets the focus, and nothing shiny sits in the light path.</p>
+    <figure><div class="shot"><img src="assets/sxr-gen1.webp" alt="Single telescope channel on a cage" loading="lazy"></div><figcaption>Version 1: one lens, one telescope.</figcaption></figure>
+  </div></section>
+
+  <section class="part rv"><h2>Nine telescopes, nine fragile lenses</h2><div class="body">
+    <p>Next, we wanted more telescopes in the same payload. I shrank the tubes to half an inch and set nine of them in a 3 by 3 array.</p>
+    <p>That raised the harder question: <strong>how do you launch lenses this delicate without breaking them?</strong> I found that the membrane's own vibration, at about 13 to 31 kHz, is far above the 20 to 2,000 Hz of launch. The real threats are the noise, the pressure change and the structure around the lens starting to resonate.</p>
+    <figure><div class="shot"><img src="assets/sxr-gen2.webp" alt="Nine telescopes in a sealed can with a door drive" loading="lazy"></div><figcaption>Version 2: nine telescopes in one can, with the door drive at the front.</figcaption></figure>
+  </div></section>
+
+  <section class="part rv"><h2>Take away the air</h2><div class="body">
+    <p>I looked for a mission that had already solved this and found <strong>Hi-C 2.1</strong>, the High-resolution Coronal Imager from NASA Marshall. That sounding rocket launched its thin optics sealed in vacuum behind a door, with the whole instrument on dampers. I adapted the approach to protect our nanofabricated lenses.</p>
+    <p>Sound needs air to travel. With the telescopes sealed in a can and the air pumped out before launch, there is no air to carry the noise to the lenses, and the pressure around them stays the same on the way up. Wire-rope isolators soften the shaking that comes through the structure.</p>
+    <p>A sealed can cannot see the Sun, so I designed a motorized door that opens once the rocket is pointed at it. A worm gear locks the door in place even without power, and two switches confirm whether it is open or shut.</p>
+    <div class="demo door" data-s="a">
+      <div class="seg" role="group" aria-label="Door position"><button data-set="a">Launch</button><button data-set="b">Pointed at the Sun</button></div>
+      <div class="stack"><img class="a" src="assets/sxr-door-shut.webp" alt="Front of the can with the door shut" loading="lazy"><img class="b" src="assets/sxr-door-open.webp" alt="Front of the can with the door open, showing the nine telescope tubes" loading="lazy"></div>
+    </div>
+  </div></section>
+
+  <section class="part rv"><h2>Then remove the door</h2><div class="body">
+    <p>The door solved one problem and created another. Every moving part is something that can fail in space, and nobody can reach it to fix it. If the door jammed shut, the whole flight would see nothing.</p>
+    <p>So the current version has no door. The telescopes look through <strong>five beryllium windows</strong>. They let the soft X-rays in and filter out most of the unwanted light, with no motor, gears or switches. The telescope still sees the Sun, and the can stays sealed.</p>
+    <figure><div class="shot"><img src="assets/sxr-gen3.webp" alt="Cutaway of the five-window can" loading="lazy"></div><figcaption>Version 3, the current design. The four corner telescopes hold four lenses each, for 16 in total.</figcaption></figure>
+    <p>The cameras, telescope bodies and bulkheads ride together on a floating bench, with bellows between each camera and the rear plate.</p>
+    <figure><div class="shot"><img src="assets/sxr-exploded.webp" alt="Exploded view of the can, telescope bodies, cameras and bay cover" loading="lazy"></div><figcaption>Exploded view: front can, telescope bodies, rear plate, cameras and electronics bay cover.</figcaption></figure>
+  </div></section>
+
+  <section class="part rv"><h2>A lens SolidWorks can't draw</h2><div class="body">
+    <p>SolidWorks cannot model thousands of tiny sawtooth rings by hand, and its curve import rounds off sharp teeth. I wrote a Python tool that drives SolidWorks directly. It turns an equation or a point cloud into a revolved solid, stores the design values in the part, and makes a drawing whose notes fill themselves in.</p>
+    <p>The first real point cloud broke it. SolidWorks silently dropped splines on the smallest teeth. Thinning each tooth to at most 40 points, and drawing teeth within 5 nm of straight as lines, fixed it. After that, the program built the lens successfully.</p>
+    <figure><div class="shot"><img src="assets/sxr-pfl.webp" alt="Finished 3D model of a phase Fresnel lens, with a domed center and rings of very fine teeth" loading="lazy"></div><figcaption>A sample point cloud, turned into a finished lens model by my program. This is the center section.</figcaption></figure>
+    <figure><div class="shot"><img src="assets/sxr-kinoform.webp" alt="Section and isometric views of a kinoform lens, drawn automatically" loading="lazy"></div><figcaption>The program also makes the drawings. These views are from my 100 mm demo lens.</figcaption></figure>
+  </div></section>
+
+  <section class="part rv"><h2>From layout to parts list</h2><div class="body">
+    <p>The bill of materials is linked to the model and updates automatically as the design changes. Quantities, cut lengths and estimated cost follow the CAD, across 51 line items with suppliers, part numbers and prices.</p>
+    <p>The final flight lens and focal lengths are still to come from the research group. The design uses placeholder values until then.</p>
+  </div></section>
+  <a class="next" href="#baja-seat"><div><span>Next project</span><strong>One seat for every driver</strong></div><span class="arr">→</span></a>
+</article>
+
+<!-- ============ Object-clearing robot ============ -->
+<article class="case wrap" id="case-clearing-robot" style="--c:#b79cff" data-name="Autonomous object detection and removal robot">
+  <a class="back" href="#work"><span class="arr">←</span> Back to work</a>
+  <h1>Autonomous object detection and removal robot</h1>
+  <p class="lead">A small autonomous robot that patrols a taped arena, finds whatever has been placed inside, lines up on it and pushes it out.</p>
+  <dl class="facts"><div><dt>Class project</dt><dd>Feb to Apr 2025</dd></div><div><dt>Platform</dt><dd>ELEGOO UNO R3 smart car kit</dd></div><div><dt>Tools</dt><dd>C++, Arduino</dd></div></dl>
+  <div class="shot fill lead-img"><img src="assets/clearing-robot.webp" alt="The four-wheeled robot on a tile floor, with two pencils angled out from its front" style="object-position:50% 58%"></div>
+
+  <section class="part first rv"><h2>How it thinks</h2><div class="body">
+    <p>The robot runs on three states. It borrows its roaming from a robot vacuum and its pushing from mini sumo robots.</p>
+    <div class="demo sim">
+      <canvas id="sim" role="img" aria-label="Top-down simulation of the robot patrolling a square arena, scanning for an object and pushing it over the boundary"></canvas>
+      <ol class="states">
+        <li data-st="patrol"><b>Patrol</b><span>Drive until the line sensor sees tape, back up, turn a random amount. Boundary hits: <i id="hits">0</i> of 4.</span></li>
+        <li data-st="homing"><b>Homing</b><span>After four hits, sweep the ultrasonic sensor 180° and turn toward the closest object.</span></li>
+        <li data-st="attack"><b>Attack</b><span>Drive faster and push until the line sensor sees the edge. Then reset.</span></li>
+      </ol>
+    </div>
+  </div></section>
+
+  <section class="part rv"><h2>The scan that never finished</h2><div class="body">
+    <p>At first the robot started each scan on a timer. The arena was so small that it kept reaching the edge and resetting the timer before a scan could finish, so homing kept failing.</p>
+    <p>I stopped counting seconds and <strong>counted boundary hits instead</strong>. After four, the robot stops and looks. The arena that caused the problem now sets the rhythm.</p>
+    <figure><div class="shot fill"><img src="assets/clearing-arena.webp" alt="The robot pushing a grey cylinder toward the black tape boundary of the arena" loading="lazy"></div><figcaption>The robot and a target inside the taped arena.</figcaption></figure>
+  </div></section>
+
+  <section class="part rv"><h2>Seeing the right thing</h2><div class="body">
+    <p>The ultrasonic sensor rides on a small servo, like a head that can turn. Its readings were noisy, and nearby walls showed up as targets. I filtered the readings and shortened the range, so only close objects count.</p>
+    <p>Lining up took the most tuning. The robot now makes either a small or a large fixed turn, depending on how far off center the object is.</p>
+    <figure class="half"><div class="shot fill"><img src="assets/clearing-scanner.webp" alt="Close-up of the ultrasonic sensor mounted on a blue servo" loading="lazy"></div><figcaption>The ultrasonic sensor on its servo.</figcaption></figure>
+  </div></section>
+
+  <section class="part rv"><h2>Two pencils</h2><div class="body">
+    <p>With a flat front, objects slipped off to the side, especially round ones. I had planned custom arms in SolidWorks but ran short on time, so I taped two pencils to the front at an angle.</p>
+    <p>They funnel the object to the center and keep it there. They also weigh almost nothing and stay out of the sensor's view.</p>
+  </div></section>
+
+  <section class="part rv"><h2>Result, and what I'd change</h2><div class="body">
+    <p>In the final demonstration the robot stayed inside the boundary and removed the objects placed in the arena. I had wanted a systematic sweep and settled for random turns, which still cover a small arena well.</p>
+    <p>The next version would map the area, use a proper scoop and sit on a more compact chassis.</p>
+  </div></section>
+  <a class="next" href="#manta-mapper"><div><span>Next project</span><strong>Manta Mapper</strong></div><span class="arr">→</span></a>
+</article>
+
+<!-- ============ Resume ============ -->
+<article class="case wrap" id="case-resume" data-name="Resume">
+  <header class="open">
+    <h1>Resume</h1>
+    <p class="lead">Research, industry and student design teams.</p>
+    <div class="row"><a class="btn hot" id="pdf" target="_blank" rel="noopener" hidden>Open PDF</a><a class="btn quiet" href="#contact">Get in touch</a></div>
+    <nav class="stops" aria-label="Jump to a role"><button type="button" data-to="0"><img src="assets/logo-nmstate.webp" alt="" width="52" height="52"><span>Frontera Lab</span></button><button type="button" data-to="1"><img src="assets/logo-robosub.webp" alt="" width="52" height="52"><span>Kraken Submersibles</span></button><button type="button" data-to="2"><img src="assets/logo-kbr.webp" alt="" width="52" height="52"><span>KBR</span></button><button type="button" data-to="3"><img src="assets/logo-baja.webp" alt="" width="52" height="52"><span>NMSU Baja Racing</span></button></nav>
+  </header>
+  <h2 class="rh">Education</h2>
+  <article class="role rv"><header><img class="logo" src="assets/logo-nmstate.webp" alt="NM State logo" width="68" height="68"><div><h3>New Mexico State University</h3><p>Bachelor of Science in Mechanical Engineering<br>Bachelor of Science in Aerospace Engineering</p></div><p class="when">Aug 2023 – Dec 2027 (expected)</p></header></article>
+  <h2 class="rh">Experience</h2>
+  <div class="roles">
+    <article class="role rv" style="--c:#5cc8d8">
+      <header><img class="logo" src="assets/logo-nmstate.webp" alt="NM State logo" width="68" height="68"><div><h3>Undergraduate Research Assistant</h3><p>Frontera Lab at New Mexico State University</p></div><p class="when">Oct 2026 – Present</p></header>
+      <ul><li>Built a Python-based parametric workflow that converts optical and fabrication constraints into phase Fresnel lens geometry and <b>automates CAD model generation</b> through the SOLIDWORKS API.</li><li>Lead the mechanical design and technical development of a <b>soft X-ray telescope payload</b> for a proposed NASA heliophysics sounding rocket mission.</li></ul>
+      <ul class="chips"><li>SOLIDWORKS API</li><li>Python</li><li>Mechanical design</li></ul>
+      <a class="more" href="#sxr-telescope">Read case study <span class="arr">→</span></a>
+    </article>
+    <article class="role rv" style="--c:#6ea0ff">
+      <header><img class="logo" src="assets/logo-robosub.webp" alt="RoboSub logo" width="68" height="68"><div><h3>Hydrodynamics &amp; Analysis Lead</h3><p>NMSU Kraken Submersibles</p></div><p class="when">Aug 2026 – Present</p></header>
+      <ul><li>Lead hydrodynamic and structural analysis for <b>two competition AUVs</b>, using OpenFOAM and CalculiX simulations along with buoyancy, trim, and thrust-allocation models to verify designs against performance targets.</li><li>Turned analysis findings into 4 pre-fabrication fixes, cutting predicted pitch <b>75%</b> and raising gasket compression <b>12×</b>.</li><li>Automated SOLIDWORKS mass and trim surveys in Python for rapid design re-checks, and released <b>10+</b> shop drawings for fabrication.</li></ul>
+      <ul class="chips"><li>OpenFOAM</li><li>CalculiX</li><li>Python</li><li>Shop drawings</li></ul>
+      <a class="more" href="#bento">Read case study <span class="arr">→</span></a>
+    </article>
+    <article class="role rv" style="--c:#8fd18a">
+      <header><img class="logo" src="assets/logo-kbr.webp" alt="KBR logo" width="68" height="68"><div><h3>Mechanical Engineering Intern</h3><p>KBR, Inc.</p></div><p class="when">Apr 2025 – May 2026</p></header>
+      <ul><li>Developed and implemented an automated tracking system for <b>~1,500 chemicals</b>, incorporating receiving, storage-location, and expiration tracking; enabled successful audit reconciliation and saved <b>~5 hours</b> of work per week.</li><li>Supported mechanical design and integration of <b>19</b> satellite communications systems, evaluating component fitment, assembly constraints, and conformance to engineering drawings.</li><li>Designed and modified mechanical components to resolve subsystem interface and installation constraints, validating design changes through physical integration and testing.</li></ul>
+      <ul class="chips"><li>Mechanical design</li><li>Systems integration</li><li>Engineering drawings</li></ul>
+    </article>
+    <article class="role rv" style="--c:#f4b942">
+      <header><img class="logo" src="assets/logo-baja.webp" alt="NM State Mini Baja logo" width="68" height="68"><div><h3>Ergonomics Team Lead</h3><p>NMSU Baja Racing</p></div><p class="when">Aug 2023 – May 2025</p></header>
+      <p class="txt">Team lead from August 2024 to May 2025.</p>
+      <ul><li>Led the ergonomics team through critical design reviews, evaluating mechanical requirements, SAE safety regulations, and subsystem integration.</li><li>Designed and prototyped driver-control systems in SOLIDWORKS, producing engineering drawings for fabrication and validating component fitment.</li><li>Redesigned the seat and cockpit layout to optimize driver ergonomics, head clearance, and vehicle packaging, enabling the car to <b>pass technical inspection</b> at competition.</li></ul>
+      <ul class="chips"><li>SOLIDWORKS</li><li>Ergonomics</li><li>Engineering drawings</li></ul>
+      <a class="more" href="#baja-seat">Read case study <span class="arr">→</span></a>
+    </article>
+  </div>
+  <section class="list skills rv"><h2 class="rh">Skills</h2>
+    <dl>
+      <div><dt>CAD</dt><dd>SOLIDWORKS (CSWA), Fusion 360, AutoCAD</dd></div>
+      <div><dt>Analysis</dt><dd>Ansys Mechanical/Fluent, OpenFOAM, CalculiX, VSPAERO</dd></div>
+      <div><dt>Programming</dt><dd>Python, C++, MATLAB</dd></div>
+    </dl>
+  </section>
+</article>
+
+<footer class="end" id="contact"><div class="wrap">
+  <h2>Want the details behind a decision?</h2>
+  <p>I'm happy to walk through any of these projects, including the parts that didn't work the first time.</p>
+  <div class="row" id="links"><a class="btn hot" href="mailto:ethandiaznm@gmail.com">ethandiaznm@gmail.com</a></div>
+  <small>Ethan Diaz, New Mexico State University</small>
+</div></footer>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
